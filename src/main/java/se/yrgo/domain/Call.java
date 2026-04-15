@@ -2,9 +2,6 @@ package se.yrgo.domain;
 
 import java.util.Date;
 
-
-
-
 //@Table(name="TBL_CALL")
 public class Call {
 
