@@ -7,6 +7,7 @@ import java.util.List;
 import se.yrgo.dataaccess.CustomerDao;
 import se.yrgo.domain.Call;
 import se.yrgo.domain.Customer;
+import se.yrgo.services.diary.DiaryManagementService;
 
 public class CustomerManagementMockImpl implements CustomerManagementService {
     private HashMap<String, Customer> customerMap;
@@ -17,7 +18,6 @@ public class CustomerManagementMockImpl implements CustomerManagementService {
         customerMap.put("NV10", new Customer("NV10", "North Ltd", "some other notes"));
         customerMap.put("RM210", new Customer("RM210", "River Ltd", "some more notes"));
     }
-
 
     @Override
     public void newCustomer(Customer newCustomer) {
