@@ -2,9 +2,6 @@ package se.yrgo.domain;
 
 import java.util.Calendar;
 
-
-
-
 public class Action {
 	
 	private int actionId;
