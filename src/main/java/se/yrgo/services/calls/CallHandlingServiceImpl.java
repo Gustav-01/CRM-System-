@@ -1,5 +1,8 @@
 package se.yrgo.services.calls;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import se.yrgo.domain.Action;
 import se.yrgo.domain.Call;
 import se.yrgo.services.customers.CustomerManagementService;
@@ -8,10 +11,13 @@ import se.yrgo.services.diary.DiaryManagementService;
 
 import java.util.Collection;
 
+@Service
+@Transactional
 public class CallHandlingServiceImpl implements CallHandlingService {
     private CustomerManagementService customerService;
     private DiaryManagementService diaryService;
 
+    @Autowired
     public CallHandlingServiceImpl(CustomerManagementService customerService, DiaryManagementService diaryService) {
         this.customerService = customerService;
         this.diaryService = diaryService;
