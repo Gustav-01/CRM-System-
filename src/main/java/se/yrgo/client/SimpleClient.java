@@ -29,10 +29,8 @@ public class SimpleClient {
             DiaryManagementService diaryService =
                     container.getBean(DiaryManagementService.class);
 
-            // Skapa en kund
             customerService.newCustomer(new Customer("CS03939", "Acme", "Good Customer"));
 
-            // Skapa ett samtal med åtgärder
             Call newCall = new Call("Larry Wall called from Acme Corp");
             Action action1 = new Action("Call back Larry to ask how things are going",
                     new GregorianCalendar(2026, 0, 1), "rac");
@@ -43,21 +41,18 @@ public class SimpleClient {
             actions.add(action1);
             actions.add(action2);
 
-            // Registrera samtalet via CallHandlingService
             try {
                 callService.recordCall("CS03939", newCall, actions);
             } catch (CustomerNotFoundException e) {
                 System.out.println("That customer doesn't exist");
             }
 
-            // Visa ofullständiga åtgärder
             System.out.println("Here are the outstanding actions:");
             Collection<Action> incompleteActions = diaryService.getAllIncompleteActions("rac");
             for (Action next : incompleteActions) {
                 System.out.println(next);
             }
 
-            // Hämta kund med alla samtal
             try {
                 Customer fullDetail = customerService.getFullCustomerDetail("CS03939");
                 System.out.println("Samtal: " + fullDetail.getCalls());
